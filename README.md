@@ -9,7 +9,7 @@
 
 Use the same numeric app ID with `scrape_app_metadata` for the store listing and `scrape_reviews` for user feedback.
 
-[Guide](https://scrapfly.io/docs/scrape-api/getting-started) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/app-store-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/docs/scrape-api/getting-started) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/app-store-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,52 @@ poetry run python run.py scrape_app_metadata '{"app_id": "APP_ID"}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_app_metadata`
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "appId": {"type": "string"},
+    "url": {"type": ["string", "null"]},
+    "title": {"type": ["string", "null"]},
+    "description": {"type": ["string", "null"]},
+    "developer": {"type": ["string", "null"]},
+    "genre": {"type": ["string", "null"]},
+    "score": {"type": ["number", "null"]},
+    "ratings": {"type": ["integer", "null"]},
+    "icon": {"type": ["string", "null"]},
+    "free": {"type": ["boolean", "null"]},
+    "price": {"type": ["number", "null"]}
+  }
+}
+```
+
+<details>
+<summary><code>scrape_reviews</code> · reviewId, userName, content, score</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "reviewId": {"type": "string"},
+      "userName": {"type": ["string", "null"]},
+      "content": {"type": ["string", "null"]},
+      "score": {"type": ["integer", "null"]},
+      "updated": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
